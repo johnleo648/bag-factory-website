@@ -1,0 +1,19 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <!-- 斜挎包 - 小巧方形 + 长肩带 -->
+  <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c9a883"/><stop offset="100%" stop-color="#b8946e"/></linearGradient></defs>
+  <!-- 包身 -->
+  <rect x="14" y="18" width="36" height="30" rx="8" fill="url(#g2)" stroke="#3d2f28" stroke-width="2"/>
+  <!-- 翻盖 -->
+  <path d="M14 26 Q32 18 50 26 L50 18 Q50 10 32 10 Q14 10 14 18 Z" fill="none" stroke="#f5f0e8" stroke-width="1.5" opacity="0.5"/>
+  <!-- 斜跨肩带 -->
+  <path d="M14 22 Q2 14 6 6 Q10 -2 18 8" fill="none" stroke="#3d2f28" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M50 22 Q62 14 58 6 Q54 -2 46 8" fill="none" stroke="#3d2f28" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- 装饰缝线 -->
+  <rect x="19" y="22" width="26" height="22" rx="4" fill="none" stroke="#f5f0e8" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/>
+  <!-- 磁扣 -->
+  <circle cx="32" cy="30" r="3" fill="#3d2f28"/>
+  <circle cx="32" cy="30" r="1.2" fill="#f5f0e8"/>
+  <!-- 小花装饰 -->
+  <circle cx="42" cy="24" r="2.5" fill="#e8b4b8"/>
+  <circle cx="42" cy="24" r="1" fill="#d4929a"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <!-- 双肩包 - 圆润背包 + 双拉链 -->
+  <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bf9b7a"/><stop offset="100%" stop-color="#a88263"/></linearGradient></defs>
+  <!-- 包身 -->
+  <rect x="14" y="14" width="36" height="38" rx="12" fill="url(#g4)" stroke="#3d2f28" stroke-width="2"/>
+  <!-- 前袋 -->
+  <rect x="18" y="22" width="28" height="24" rx="6" fill="none" stroke="#f5f0e8" stroke-width="1.5" opacity="0.5"/>
+  <!-- 拉链线 -->
+  <line x1="18" y1="14" x2="46" y2="14" stroke="#f5f0e8" stroke-width="1.8"/>
+  <!-- 拉链头 -->
+  <circle cx="32" cy="14" r="2.5" fill="#3d2f28"/>
+  <!-- 双肩带 -->
+  <path d="M20 16 Q16 6 22 4" fill="none" stroke="#3d2f28" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M44 16 Q48 6 42 4" fill="none" stroke="#3d2f28" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- 可爱标签 -->
+  <rect x="26" y="40" width="12" height="8" rx="2" fill="#e8b4b8" stroke="#d4929a" stroke-width="1"/>
+  <circle cx="32" cy="44" r="1.5" fill="#d4929a"/>
+  <!-- 底部铆钉 -->
+  <circle cx="20" cy="50" r="1.5" fill="#3d2f28"/>
+  <circle cx="44" cy="50" r="1.5" fill="#3d2f28"/>
+</svg>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="鸿发箱包产品目录 — 密码保护 | Bag Catalog">
+  <title>产品目录 Catalog | 鸿发箱包</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 密码门禁遮罩 */
+    #pwGate {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--color-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-family: inherit;
+    }
+    #pwGate.hidden { display: none; }
+    .pw-box {
+      text-align: center; max-width: 360px; padding: 32px;
+    }
+    .pw-box .pw-logo {
+      width: 56px; height: 56px; margin: 0 auto 20px;
+      background: var(--color-primary); color: white;
+      border-radius: 12px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem; font-weight: 700;
+    }
+    .pw-box h2 {
+      font-size: 1.3rem; color: var(--color-primary); margin-bottom: 4px;
+    }
+    .pw-box .pw-sub {
+      font-size: 0.78rem; color: var(--color-accent);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px;
+    }
+    .pw-input-row {
+      display: flex; gap: 0; margin-bottom: 12px;
+    }
+    .pw-input-row input {
+      flex: 1; padding: 12px 14px;
+      border: 1px solid var(--color-border); border-right: none;
+      border-radius: 6px 0 0 6px; font-size: 0.95rem;
+      outline: none; font-family: inherit; background: var(--color-white);
+      transition: var(--transition);
+    }
+    .pw-input-row input:focus { border-color: var(--color-accent); }
+    .pw-input-row button {
+      padding: 12px 20px; background: var(--color-accent); color: white;
+      border: none; border-radius: 0 6px 6px 0; font-size: 0.9rem;
+      cursor: pointer; font-weight: 600;
+      transition: var(--transition);
+    }
+    .pw-input-row button:hover { background: var(--color-primary); }
+    .pw-error {
+      font-size: 0.82rem; color: #c0392b; min-height: 20px;
+      transition: var(--transition);
+    }
+    .pw-error.shake { animation: pwShake 0.4s ease; }
+    @keyframes pwShake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== 密码门禁 ===== -->
+<div id="pwGate">
+  <div class="pw-box">
+    <div class="pw-logo">H</div>
+    <h2>产品目录</h2>
+    <p class="pw-sub">Catalog · Password Required</p>
+    <div class="pw-input-row">
+      <input type="password" id="pwInput" placeholder="请输入访问密码" autofocus>
+      <button id="pwBtn">验证</button>
+    </div>
+    <div class="pw-error" id="pwError"></div>
+  </div>
+</div>
+
+<!-- ===== 页面内容（验证通过后显示） ===== -->
+<div id="pageContent" style="display:none;">
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">H</span>
+        <span>鸿发箱包</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页 <small>Home</small></a></li>
+        <li><a href="products.html">产品目录 <small>Catalog</small></a></li>
+        <li><a href="about.html">关于我们 <small>About</small></a></li>
+        <li><a href="contact.html">联系我们 <small>Contact</small></a></li>
+      </ul>
+      <div class="menu-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="catalog-header">
+    <div class="section-inner">
+      <div class="section-header fade-in">
+        <span class="section-tag">CATALOG</span>
+        <h2>箱包品类 <small style="display:block;font-size:0.8rem;font-weight:400;color:var(--color-accent);text-transform:uppercase;letter-spacing:1px;">Bag Categories</small></h2>
+        <p>点击品类浏览产品详情，所有产品均为自有工厂设计与制造。<br><small style="opacity:0.6;">Click a category to explore. All products designed and manufactured in-house.</small></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="breadcrumb" id="breadcrumb">
+    <div class="breadcrumb-inner">
+      <button class="breadcrumb-back" id="breadcrumbBack">← 返回全部分类 <small style="opacity:0.5;">Back</small></button>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current" id="breadcrumbLabel"></span>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:20px;" id="categorySection">
+    <div class="category-grid" id="categoryGrid">
+      <div style="text-align:center;grid-column:1/-1;padding:40px;color:var(--color-text-light);">加载中... Loading...</div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px;display:none;" id="productsSection">
+    <div class="section-inner">
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--color-bg-warm);text-align:center;" id="updateNotice">
+    <div class="section-inner fade-in">
+      <span class="section-tag">UPDATES</span>
+      <h2 style="font-size:1.5rem;color:var(--color-primary);margin-bottom:4px;">产品目录定期更新</h2>
+      <p style="font-size:0.8rem;color:var(--color-accent);text-transform:uppercase;letter-spacing:1px;">Regularly Updated</p>
+      <p style="color:var(--color-text-light);max-width:480px;margin:0 auto 20px;">每月更新产品目录，新增当季新款。需完整目录请联系我们。<br><small style="opacity:0.6;">Catalog updated monthly. Contact us for the full collection.</small></p>
+      <a href="contact.html" class="btn btn-primary">获取最新目录</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>鸿发箱包</h3>
+        <p>专业箱包制造商，品质为根本，潮流为导向。<br><small style="opacity:0.5;">Professional bag manufacturer.</small></p>
+      </div>
+      <div class="footer-col">
+        <h4>箱包品类 <small style="font-weight:400;opacity:0.5;">Categories</small></h4>
+        <a href="products.html">单肩包</a>
+        <a href="products.html">斜挎包</a>
+        <a href="products.html">手提包</a>
+        <a href="products.html">链条包</a>
+      </div>
+      <div class="footer-col">
+        <h4>快速链接 <small style="font-weight:400;opacity:0.5;">Links</small></h4>
+        <a href="index.html">首页 Home</a>
+        <a href="products.html">产品目录 Catalog</a>
+        <a href="about.html">关于我们 About</a>
+        <a href="contact.html">联系我们 Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>联系方式 <small style="font-weight:400;opacity:0.5;">Contact</small></h4>
+        <a>📞 020-8888-6666</a>
+        <a>📧 info@hongfabag.com</a>
+        <a>📍 广州市花都区狮岭镇鸿发工业园</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 鸿发箱包 Hongfa Bags. All rights reserved.
+    </div>
+  </footer>
+
+  <button class="back-to-top">↑</button>
+
+</div><!-- /pageContent -->
+
+<script>
+// ── 密码验证 ──
+(function() {
+  var PW_HASH = 'fa73a9be0a84f78d5a67209e5d8b598439c63aa57bd5eed985e5b84a94e8316d';
+  var gate = document.getElementById('pwGate');
+  var content = document.getElementById('pageContent');
+  var input = document.getElementById('pwInput');
+  var btn = document.getElementById('pwBtn');
+  var error = document.getElementById('pwError');
+
+  // 已通过验证则直接显示内容
+  if (sessionStorage.getItem('_catalog_auth') === PW_HASH) {
+    gate.classList.add('hidden');
+    content.style.display = 'block';
+    return;
+  }
+
+  async function tryUnlock() {
+    var pwd = input.value.trim();
+    if (!pwd) { error.textContent = '请输入密码'; return; }
+    var enc = new TextEncoder().encode(pwd);
+    var hashBuf = await crypto.subtle.digest('SHA-256', enc);
+    var hashHex = Array.from(new Uint8Array(hashBuf)).map(function(b) { return b.toString(16).padStart(2,'0'); }).join('');
+    if (hashHex === PW_HASH) {
+      sessionStorage.setItem('_catalog_auth', PW_HASH);
+      gate.classList.add('hidden');
+      content.style.display = 'block';
+    } else {
+      error.textContent = '密码错误，请重试';
+      error.classList.add('shake');
+      input.value = '';
+      input.focus();
+      setTimeout(function() { error.classList.remove('shake'); }, 500);
+    }
+  }
+
+  btn.addEventListener('click', tryUnlock);
+  input.addEventListener('keydown', function(e) { if (e.key === 'Enter') tryUnlock(); });
+})();
+</script>
+
+<script src="js/main.js"></script>
+</body>
+</html>

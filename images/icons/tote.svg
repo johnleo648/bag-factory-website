@@ -1,0 +1,18 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <!-- 托特包 - 大容量 + 短提手 + 内物 -->
+  <defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4b896"/><stop offset="100%" stop-color="#bf9b7a"/></linearGradient></defs>
+  <!-- 包身 -->
+  <rect x="8" y="16" width="48" height="38" rx="6" fill="url(#g6)" stroke="#3d2f28" stroke-width="2"/>
+  <!-- 内物露出 - 丝巾 -->
+  <path d="M14 16 Q20 10 28 16" fill="#e8b4b8" opacity="0.5"/>
+  <path d="M28 16 Q32 12 36 16" fill="#d4929a" opacity="0.4"/>
+  <path d="M36 16 Q44 10 50 16" fill="#e8b4b8" opacity="0.5"/>
+  <!-- 双提手 -->
+  <path d="M16 16 Q14 6 22 6 Q30 6 32 16" fill="none" stroke="#3d2f28" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M48 16 Q50 6 42 6 Q34 6 32 16" fill="none" stroke="#3d2f28" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- 侧面缝线 -->
+  <line x1="18" y1="24" x2="18" y2="50" stroke="#f5f0e8" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/>
+  <line x1="46" y1="24" x2="46" y2="50" stroke="#f5f0e8" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/>
+  <!-- 底部 -->
+  <rect x="8" y="48" width="48" height="6" rx="3" fill="none" stroke="#f5f0e8" stroke-width="1" opacity="0.3"/>
+</svg>

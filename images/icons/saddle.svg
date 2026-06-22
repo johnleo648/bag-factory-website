@@ -1,0 +1,19 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <!-- 马鞍包 - 弧形 + 复古缝线 -->
+  <defs><linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c4946e"/><stop offset="100%" stop-color="#a87a55"/></linearGradient></defs>
+  <!-- 包身 - 马鞍弧形 -->
+  <path d="M8 24 Q8 16 20 12 L44 12 Q56 16 56 24 L54 46 Q54 54 44 54 L20 54 Q10 54 10 46 Z" fill="url(#g8)" stroke="#3d2f28" stroke-width="2"/>
+  <!-- 翻盖弧线 -->
+  <path d="M8 24 Q32 14 56 24" fill="none" stroke="#f5f0e8" stroke-width="1.5" opacity="0.5"/>
+  <!-- 复古缝线 -->
+  <path d="M14 30 Q32 22 50 30" fill="none" stroke="#f5f0e8" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/>
+  <path d="M12 38 Q32 30 52 38" fill="none" stroke="#f5f0e8" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/>
+  <!-- 金属搭扣 -->
+  <rect x="28" y="28" width="8" height="10" rx="3" fill="#3d2f28" stroke="#d4b896" stroke-width="1"/>
+  <circle cx="32" cy="33" r="1.5" fill="#d4b896"/>
+  <!-- 肩带环 -->
+  <circle cx="14" cy="20" r="2.5" fill="none" stroke="#3d2f28" stroke-width="2"/>
+  <circle cx="50" cy="20" r="2.5" fill="none" stroke="#3d2f28" stroke-width="2"/>
+  <!-- 星星装饰 -->
+  <path d="M44 18 L45 21 L48 21 L46 23 L47 26 L44 24 L40 26 L42 23 L40 21 L43 21 Z" fill="#e8b4b8"/>
+</svg>
